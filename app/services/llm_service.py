@@ -76,7 +76,7 @@ def generate_answer(question: str, context: str) -> str:
 
         answer = response.text
 
-        if not answer:
+        if not answer or not answer.strip():
             raise RuntimeError(
                 "Gemini returned an empty response."
             )
